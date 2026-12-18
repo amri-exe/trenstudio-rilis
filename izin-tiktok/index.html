@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<!-- Halaman ini tidak mengirim apa pun ke mana pun: tanpa jaringan, tanpa skrip luar. -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'">
+<meta name="referrer" content="no-referrer">
+<meta name="robots" content="noindex">
+<title>Kode izin TikTok · amrigolek Tren Studio</title>
+<style>
+  body { font: 16px/1.5 system-ui, sans-serif; background: #121417; color: #e9eaec; margin: 0; display: grid; place-items: center; min-height: 100vh; }
+  main { max-width: 560px; padding: 24px; }
+  h1 { font-size: 22px; margin: 0 0 8px; }
+  .kode { font: 600 15px/1.4 ui-monospace, Consolas, monospace; background: #1d2126; border: 1px solid #343a42; border-radius: 8px; padding: 12px; word-break: break-all; margin: 16px 0; }
+  button { font: 600 15px system-ui, sans-serif; background: #ff8a3d; color: #1a0e05; border: 0; border-radius: 8px; padding: 10px 16px; cursor: pointer; }
+  .redup { color: #a3a9b1; font-size: 14px; }
+  .galat { color: #ff8f8f; }
+</style>
+</head>
+<body>
+<main>
+  <h1>Kode izin TikTok</h1>
+  <p class="redup">Untuk aplikasi amrigolek Tren Studio milik Anda sendiri.</p>
+  <div id="isi"></div>
+</main>
+<script>
+  (function () {
+    var q = new URLSearchParams(location.search);
+    var kode = q.get("auth_code") || q.get("code");
+    var isi = document.getElementById("isi");
+    if (!kode) {
+      isi.innerHTML = '<p class="galat">Tidak ada kode izin di alamat ini. Ulangi dari tombol "Buka halaman izin TikTok" di aplikasi.</p>';
+      return;
+    }
+    var kotak = document.createElement("div");
+    kotak.className = "kode";
+    kotak.textContent = kode;
+    var tombol = document.createElement("button");
+    tombol.textContent = "Salin kode";
+    tombol.onclick = function () {
+      navigator.clipboard.writeText(kode).then(function () { tombol.textContent = "Tersalin"; });
+    };
+    var langkah = document.createElement("p");
+    langkah.className = "redup";
+    langkah.textContent = "Tempel di aplikasi: Pengaturan → TikTok → Kode izin, lalu klik Hubungkan. Kode berlaku 10 menit dan hanya sekali pakai. Jangan bagikan kode ini.";
+    isi.appendChild(kotak);
+    isi.appendChild(tombol);
+    isi.appendChild(langkah);
+  })();
+</script>
+</body>
+</html>
